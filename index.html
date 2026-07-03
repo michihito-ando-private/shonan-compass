@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>湘南コンパス | 湘南の「今日」がわかる地域情報メディア</title>
+<meta name="description" content="鎌倉・藤沢・茅ヶ崎・平塚・逗子葉山エリアの地域情報メディア。地元ライターの取材記事とAIによる毎日の速報で、湘南の「今日」をお届けします。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b2438;
+    --navy-soft: #163a54;
+    --ocean: #2a7ea0;
+    --foam: #eef4f6;
+    --paper: #fbfaf7;
+    --sand: #f1ebe0;
+    --coral: #ff6b4a;
+    --gold: #c2a15c;
+    --teal: #17a08c;
+    --ink: #22313c;
+    --gray: #8a97a0;
+    --line: #e6e2d9;
+    --serif: "Shippori Mincho B1", serif;
+    --sans: "Zen Kaku Gothic New", sans-serif;
+    --latin: "Outfit", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.8; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== ヘッダー ===== */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(251,250,247,0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1120px; margin: 0 auto; padding: 18px 24px;
+  }
+  .logo { display: flex; flex-direction: column; line-height: 1.2; }
+  .logo .name { font-family: var(--serif); font-size: 1.45rem; font-weight: 800; color: var(--navy); letter-spacing: 0.08em; }
+  .logo .name em { font-style: normal; color: var(--coral); }
+  .logo .tagline { font-family: var(--latin); font-size: 0.58rem; letter-spacing: 0.42em; color: var(--gray); text-transform: uppercase; margin-top: 2px; }
+  .global-nav ul { display: flex; gap: 28px; list-style: none; font-size: 0.88rem; font-weight: 500; }
+  .global-nav a { position: relative; padding-bottom: 4px; }
+  .global-nav a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+    background: var(--coral); transition: width 0.25s ease;
+  }
+  .global-nav a:hover::after { width: 100%; }
+  @media (max-width: 760px) { .global-nav { display: none; } }
+
+  /* ===== ヒーロー ===== */
+  .hero { position: relative; height: 74vh; min-height: 480px; overflow: hidden; display: flex; align-items: flex-end; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,36,56,0.15) 0%, rgba(11,36,56,0.05) 40%, rgba(11,36,56,0.72) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; color: #fff; max-width: 1120px; margin: 0 auto; padding: 0 24px 64px; width: 100%; }
+  .hero-kicker { font-family: var(--latin); font-size: 0.7rem; letter-spacing: 0.5em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4.4vw, 3.2rem); font-weight: 700; line-height: 1.4; letter-spacing: 0.04em; text-shadow: 0 2px 24px rgba(11,36,56,0.4); }
+  .hero p.lede { margin-top: 14px; font-size: 0.95rem; opacity: 0.92; max-width: 520px; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; background: var(--coral); color: #fff; padding: 12px 30px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 8px 24px rgba(255,107,74,0.35); }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,107,74,0.45); }
+
+  /* ===== 今日の湘南バー ===== */
+  .today-bar { background: var(--navy); color: #fff; }
+  .today-inner {
+    max-width: 1120px; margin: 0 auto; padding: 12px 24px;
+    display: flex; gap: 28px; align-items: center; overflow-x: auto; white-space: nowrap;
+    font-size: 0.82rem; font-weight: 500;
+  }
+  .today-inner .label {
+    font-family: var(--latin); font-size: 0.62rem; letter-spacing: 0.3em;
+    border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 3px 14px;
+  }
+  .today-inner .divider { width: 1px; height: 14px; background: rgba(255,255,255,0.25); flex-shrink: 0; }
+  .today-inner .auto-note { margin-left: auto; font-size: 0.68rem; opacity: 0.55; }
+
+  /* ===== エリアチップ ===== */
+  .area-strip { border-bottom: 1px solid var(--line); background: var(--paper); }
+  .area-strip ul { display: flex; gap: 10px; list-style: none; max-width: 1120px; margin: 0 auto; padding: 14px 24px; overflow-x: auto; }
+  .area-strip a {
+    display: block; padding: 6px 18px; border: 1px solid var(--line); border-radius: 999px;
+    font-size: 0.8rem; white-space: nowrap; background: #fff; transition: all 0.2s;
+  }
+  .area-strip a:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
+
+  /* ===== セクション見出し ===== */
+  section.block { padding: 72px 0 0; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 32px; }
+  .sec-head .en { font-family: var(--latin); font-size: 0.66rem; letter-spacing: 0.4em; color: var(--coral); text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .sec-head h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; color: var(--navy); letter-spacing: 0.05em; }
+  .sec-head .more { font-size: 0.8rem; color: var(--gray); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .sec-head .more:hover { color: var(--coral); border-color: var(--coral); }
+
+  /* ===== バッジ ===== */
+  .badge {
+    display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em;
+    padding: 3px 10px; border-radius: 3px; color: #fff; vertical-align: middle;
+  }
+  .badge-human { background: var(--navy); }
+  .badge-ai { background: var(--teal); }
+  .badge-pr { background: var(--gold); }
+
+  /* ===== フィーチャー（雑誌風） ===== */
+  .feature-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; }
+  @media (max-width: 860px) { .feature-grid { grid-template-columns: 1fr; } }
+  .feature-main { position: relative; border-radius: 14px; overflow: hidden; min-height: 460px; display: flex; align-items: flex-end; }
+  .feature-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .feature-main:hover img { transform: scale(1.04); }
+  .feature-main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(11,36,56,0.85) 100%); }
+  .feature-main .txt { position: relative; z-index: 2; color: #fff; padding: 32px; }
+  .feature-main h3 { font-family: var(--serif); font-size: 1.5rem; line-height: 1.5; margin: 12px 0 8px; }
+  .feature-main .excerpt { font-size: 0.85rem; opacity: 0.88; max-width: 480px; }
+  .feature-main .meta { font-family: var(--latin); font-size: 0.7rem; letter-spacing: 0.15em; opacity: 0.75; margin-top: 12px; }
+
+  .feature-side { display: flex; flex-direction: column; gap: 28px; }
+  .side-card { display: flex; gap: 16px; align-items: stretch; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); transition: box-shadow 0.25s, transform 0.25s; flex: 1; }
+  .side-card:hover { box-shadow: 0 14px 34px rgba(11,36,56,0.1); transform: translateY(-2px); }
+  .side-card .imgbox { width: 148px; flex-shrink: 0; overflow: hidden; }
+  .side-card .imgbox img { width: 100%; height: 100%; object-fit: cover; }
+  .side-card .txt { padding: 16px 18px 16px 0; display: flex; flex-direction: column; justify-content: center; }
+  .side-card h3 { font-size: 0.92rem; line-height: 1.55; margin: 8px 0 6px; font-weight: 700; }
+  .side-card .meta { font-family: var(--latin); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--gray); }
+
+  /* ===== 記事カードグリッド ===== */
+  .article-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); transition: box-shadow 0.25s, transform 0.25s; }
+  .card:hover { box-shadow: 0 14px 34px rgba(11,36,56,0.1); transform: translateY(-3px); }
+  .card .imgbox { aspect-ratio: 16/10; overflow: hidden; }
+  .card .imgbox img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .card:hover .imgbox img { transform: scale(1.06); }
+  .card-body { padding: 18px 20px 20px; }
+  .card h3 { font-size: 0.95rem; line-height: 1.6; margin: 10px 0 8px; font-weight: 700; }
+  .card .excerpt { font-size: 0.8rem; color: var(--gray); line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .meta { font-family: var(--latin); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--gray); margin-top: 12px; display: flex; gap: 12px; }
+
+  /* ===== AI速報 ===== */
+  .news-wrap { background: var(--navy); border-radius: 16px; padding: 40px; color: #fff; }
+  .news-wrap .sec-head h2 { color: #fff; }
+  .news-wrap .sec-head .en { color: var(--teal); }
+  .news-list { list-style: none; }
+  .news-list li {
+    display: flex; gap: 18px; align-items: baseline; padding: 15px 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 0.92rem;
+  }
+  .news-list li:last-child { border-bottom: none; }
+  .news-list .date { font-family: var(--latin); font-size: 0.75rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); white-space: nowrap; }
+  .news-list a { flex: 1; }
+  .news-list a:hover { color: #7fd4c6; }
+  .news-note { font-size: 0.7rem; color: rgba(255,255,255,0.45); margin-top: 18px; }
+
+  /* ===== 2カラム（グリッド+サイドバー） ===== */
+  .main-layout { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: start; }
+  @media (max-width: 960px) { .main-layout { grid-template-columns: 1fr; } }
+
+  /* ===== サイドバー ===== */
+  .sidebar section { margin-bottom: 44px; }
+  .sidebar .sec-head { margin-bottom: 20px; }
+  .sidebar .sec-head h2 { font-size: 1.1rem; }
+  .ad-slot {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 28px 20px; text-align: center; color: var(--gray); font-size: 0.78rem;
+  }
+  .ad-slot .ad-label { font-family: var(--latin); font-size: 0.6rem; letter-spacing: 0.3em; display: block; margin-bottom: 10px; color: #c0bab0; }
+  .ranking { list-style: none; counter-reset: rank; }
+  .ranking li { counter-increment: rank; border-bottom: 1px solid var(--line); }
+  .ranking a { display: flex; gap: 16px; padding: 15px 2px; align-items: baseline; font-size: 0.85rem; line-height: 1.6; }
+  .ranking a:hover { color: var(--ocean); }
+  .ranking a::before {
+    content: "0" counter(rank); font-family: var(--latin); font-weight: 300;
+    font-size: 1.3rem; color: var(--coral); flex-shrink: 0;
+  }
+  .ranking li:nth-child(n+4) a::before { color: #c9c3b8; }
+
+  /* ===== 編集ポリシー ===== */
+  .policy-band { background: var(--sand); margin-top: 88px; padding: 72px 0; }
+  .policy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-top: 36px; }
+  .policy-item { background: var(--paper); border-radius: 14px; padding: 30px 28px; }
+  .policy-item .num { font-family: var(--latin); font-weight: 300; font-size: 2rem; color: var(--coral); line-height: 1; }
+  .policy-item h3 { font-family: var(--serif); font-size: 1.05rem; color: var(--navy); margin: 14px 0 10px; }
+  .policy-item p { font-size: 0.83rem; color: #5a6771; }
+
+  /* ===== ニュースレター ===== */
+  .newsletter { background: var(--navy); color: #fff; text-align: center; padding: 72px 24px; }
+  .newsletter h2 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 10px; }
+  .newsletter p { font-size: 0.85rem; opacity: 0.75; margin-bottom: 28px; }
+  .newsletter form { display: flex; max-width: 440px; margin: 0 auto; }
+  .newsletter input { flex: 1; padding: 13px 18px; border: none; border-radius: 999px 0 0 999px; font-size: 0.9rem; font-family: var(--sans); }
+  .newsletter button { padding: 13px 28px; border: none; border-radius: 0 999px 999px 0; background: var(--coral); color: #fff; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+
+  /* ===== フッター ===== */
+  .site-footer { background: #081a29; color: rgba(255,255,255,0.75); padding: 60px 24px 30px; }
+  .footer-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+  @media (max-width: 760px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+  .site-footer .f-logo { font-family: var(--serif); font-size: 1.3rem; color: #fff; font-weight: 800; }
+  .site-footer .f-logo em { font-style: normal; color: var(--coral); }
+  .site-footer .f-desc { font-size: 0.78rem; margin-top: 12px; max-width: 300px; opacity: 0.7; }
+  .site-footer h4 { font-family: var(--latin); font-size: 0.65rem; letter-spacing: 0.3em; color: rgba(255,255,255,0.45); margin-bottom: 14px; text-transform: uppercase; }
+  .site-footer ul { list-style: none; font-size: 0.82rem; }
+  .site-footer li { margin-bottom: 9px; }
+  .site-footer a:hover { color: var(--coral); }
+  .copyright { text-align: center; font-family: var(--latin); font-size: 0.68rem; letter-spacing: 0.15em; margin-top: 48px; opacity: 0.4; }
+</style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="name">湘南<em>コンパス</em></span>
+      <span class="tagline">SHONAN COMPASS</span>
+    </a>
+    <nav class="global-nav">
+      <ul>
+        <li><a href="#">グルメ</a></li>
+        <li><a href="#">イベント</a></li>
+        <li><a href="#">海・アウトドア</a></li>
+        <li><a href="#">暮らし・移住</a></li>
+        <li><a href="#">開店・閉店</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <img class="hero-img"
+       src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=75"
+       alt="湘南の海岸線"
+       onerror="this.onerror=null;this.src='https://picsum.photos/seed/shonan-hero/1800/1000'">
+  <div class="hero-content">
+    <p class="hero-kicker">Local &amp; Daily — Shonan Area Media</p>
+    <h1>地元の記者と、休まないAI。<br>湘南の「今日」がここにある。</h1>
+    <p class="lede">鎌倉・藤沢・茅ヶ崎・平塚・逗子葉山。地元ライターの足で書く物語と、AIが毎朝届ける街の速報を、ひとつのメディアに。</p>
+    <a href="#feature" class="hero-cta">最新の記事を読む →</a>
+  </div>
+</section>
+
+<!-- 今日の湘南（AI自動更新） -->
+<div class="today-bar">
+  <div class="today-inner">
+    <span class="label">TODAY</span>
+    <span>☀️ 晴れ 28℃ / 23℃</span>
+    <span class="divider"></span>
+    <span>🌊 波 腰〜腹（鵠沼）水温 24℃</span>
+    <span class="divider"></span>
+    <span>🚃 江ノ電 平常運転</span>
+    <span class="divider"></span>
+    <span>📅 今日のイベント 3件</span>
+    <span class="auto-note">毎朝6:00 AI自動更新</span>
+  </div>
+</div>
+
+<!-- エリアチップ -->
+<nav class="area-strip">
+  <ul>
+    <li><a href="#">＃鎌倉</a></li>
+    <li><a href="#">＃藤沢・江の島</a></li>
+    <li><a href="#">＃茅ヶ崎</a></li>
+    <li><a href="#">＃平塚</a></li>
+    <li><a href="#">＃逗子・葉山</a></li>
+    <li><a href="#">＃大磯・二宮</a></li>
+    <li><a href="#">＃寒川</a></li>
+    <li><a href="#">＃横須賀・三浦</a></li>
+  </ul>
+</nav>
+
+<!-- フィーチャー -->
+<section class="block container" id="feature">
+  <div class="sec-head">
+    <div>
+      <span class="en">Feature Stories</span>
+      <h2>編集部の取材記事</h2>
+    </div>
+    <a href="#" class="more">すべて見る →</a>
+  </div>
+  <div class="feature-grid">
+    <a href="article.html" class="feature-main">
+      <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1200&q=70"
+           alt="夕暮れの稲村ヶ崎でサーフィンをする人"
+           onerror="this.onerror=null;this.src='https://picsum.photos/seed/shonan-f1/1200/800'">
+      <div class="txt">
+        <span class="badge badge-human">取材</span>
+        <h3>稲村ヶ崎、夕暮れの30分。<br>写真家・浜野さんと歩く「いちばん湘南らしい時間」</h3>
+        <p class="excerpt">「湘南の写真は、日没の前後30分にすべてが詰まっている」。この地で20年撮り続ける写真家と、稲村ヶ崎から七里ヶ浜までを歩いた。</p>
+        <p class="meta">2026.07.02 — 文・写真：編集部 相原</p>
+      </div>
+    </a>
+    <div class="feature-side">
+      <a href="article.html" class="side-card">
+        <div class="imgbox">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=400&q=70"
+               alt="食堂の店内"
+               onerror="this.onerror=null;this.src='https://picsum.photos/seed/shonan-f2/400/400'">
+        </div>
+        <div class="txt">
+          <div><span class="badge badge-human">取材</span></div>
+          <h3>【鎌倉・長谷】創業50年の食堂が3代目へ。変わる味、変わらない味</h3>
+          <p class="meta">2026.07.01 — 鎌倉</p>
+        </div>
+      </a>
+      <a href="article.html" class="side-card">
+        <div class="imgbox">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=400&q=70"
+               alt="海の見える住まいのリビング"
+               onerror="this.onerror=null;this.src='https://picsum.photos/seed/shonan-f3/400/400'">
+        </div>
+        <div class="txt">
+          <div><span class="badge badge-human">取材</span> <span class="badge badge-pr">PR</span></div>
+          <h3>東京から逗子へ。リモートワーク移住3年目の家族に聞く「本当のところ」</h3>
+          <p class="meta">2026.06.29 — 逗子</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 新着記事 + サイドバー -->
+<section class="block container">
+  <div class="main-layout">
+    <main>
+      <div class="sec-head">
+        <div>
+          <span class="en">Latest Articles</span>
+          <h2>新着記事</h2>
+        </div>
+      </div>
+      <div class="article-grid">
+        <article class="card">
+          <a href="article.html">
+            <div class="imgbox">
+              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=70"
+                   alt="かき氷とカフェメニュー"
+                   onerror="this.onerror=null;this.src='https://picsum.photos/seed/shonan-c1/600/380'">
+            </div>
+            <div class="card-body">
+              <span class="badge badge-human">取材</span>
+              <h3>茅ヶ崎で本当に並ぶ価値のあるかき氷、5軒すべて食べて決めました</h3>
+              <p class="excerpt">今年も行列の季節。編集部が2週間かけて全部並んだ結果、推せるのはこの5軒でした。待ち時間の目安つき。</p>
+              <p class="meta"><span>2026.06.28</span><span>＃茅ヶ崎</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="article.html">
+            <div class="imgbox">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=70"
+                   alt="古民家カフェのコーヒー"
+                   onerror="this.onerror=null;this.src='https://picsum.photos/seed/shonan-c2/600/380'">
+            </div>
+            <div class="card-body">
+              <span class="badge badge-human">取材</span>
+              <h3>大磯の路地奥、築90年の古民家カフェ。店主は元・大手商社の営業部長</h3>
+              <p class="excerpt">「定年後の道楽」と笑うが、豆の焙煎は本気そのもの。大磯散歩の折り返し地点にちょうどいい一軒。</p>
+              <p class="meta"><span>2026.06.26</span><span>＃大磯・二宮</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="article.html">
+            <div class="imgbox">
+              <img src="https://picsum.photos/seed/shonan-c3/600/380" alt="朝の海岸清掃の様子">
+            </div>
+            <div class="card-body">
+              <span class="badge badge-human">取材</span>
+              <h3>サザンビーチのビーチクリーンに密着。月1回、朝6時に集まる人たちの理由</h3>
+              <p class="excerpt">参加者は毎回100人超。「ゴミ拾いはついで」と言い切る主催者が本当に作りたかったものとは。</p>
+              <p class="meta"><span>2026.06.24</span><span>＃茅ヶ崎</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="article.html">
+            <div class="imgbox">
+              <img src="https://picsum.photos/seed/shonan-c4/600/380" alt="漁港の直売所">
+            </div>
+            <div class="card-body">
+              <span class="badge badge-human">取材</span>
+              <h3>腰越漁港の朝市、買い方完全ガイド。何時に行けば「生しらす」に会えるか</h3>
+              <p class="excerpt">結論、8時では遅い。漁師さんに聞いた入荷の仕組みと、外さない買い方をまとめました。</p>
+              <p class="meta"><span>2026.06.21</span><span>＃藤沢・江の島</span></p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </main>
+
+    <!-- サイドバー -->
+    <aside class="sidebar">
+      <section>
+        <div class="ad-slot">
+          <span class="ad-label">SPONSORED</span>
+          アフィリエイト広告枠 A（300×250）<br>
+          <small>例：旅行・飲食予約サービス</small>
+        </div>
+      </section>
+      <section>
+        <div class="sec-head">
+          <div>
+            <span class="en">Ranking</span>
+            <h2>よく読まれています</h2>
+          </div>
+        </div>
+        <ol class="ranking">
+          <li><a href="article.html">【2026年版】湘南の花火大会 日程・穴場まとめ</a></li>
+          <li><a href="article.html">江の島シーキャンドル夜間営業が再開。夕涼みコース3選</a></li>
+          <li><a href="article.html">鎌倉の紫陽花、今年の見頃はいつまで？</a></li>
+          <li><a href="article.html">湘南移住のリアル：家賃相場をエリア別に比較</a></li>
+          <li><a href="article.html">七里ヶ浜の無料駐車場は存在するのか、調べ尽くした</a></li>
+        </ol>
+      </section>
+      <section>
+        <div class="ad-slot">
+          <span class="ad-label">SPONSORED</span>
+          アフィリエイト広告枠 B（300×250）<br>
+          <small>例：引越し見積もり・不動産査定</small>
+        </div>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<!-- AI速報 -->
+<section class="block container">
+  <div class="news-wrap">
+    <div class="sec-head">
+      <div>
+        <span class="en">AI Daily News</span>
+        <h2>AI速報 — 開店・閉店・イベント・行政情報</h2>
+      </div>
+      <a href="#" class="more" style="color:rgba(255,255,255,0.6);border-color:rgba(255,255,255,0.3);">一覧へ →</a>
+    </div>
+    <ul class="news-list">
+      <li><span class="date">07.03 06:00</span><span class="badge badge-ai">AI速報</span><a href="article.html">【開店】藤沢駅南口にベーカリーカフェ「潮パン堂」が7月10日オープンへ</a></li>
+      <li><span class="date">07.03 06:00</span><span class="badge badge-ai">AI速報</span><a href="article.html">【イベント】平塚・湘南スターモール七夕まつり、今週末の交通規制まとめ</a></li>
+      <li><span class="date">07.02 06:00</span><span class="badge badge-ai">AI速報</span><a href="article.html">【行政】鎌倉市が夏季の海水浴場ルールを発表。BBQ・音響機器に制限</a></li>
+      <li><span class="date">07.02 06:00</span><span class="badge badge-ai">AI速報</span><a href="article.html">【閉店】茅ヶ崎駅北口の老舗書店「文栄堂」が8月末で閉店へ。62年の歴史に幕</a></li>
+      <li><span class="date">07.01 06:00</span><span class="badge badge-ai">AI速報</span><a href="article.html">【イベント】葉山芸術祭サテライト展示が森戸海岸で開催中（〜7/21）</a></li>
+    </ul>
+    <p class="news-note">※ AI速報は自治体・事業者の公式発表をもとにAIが要約し、編集部が公開前に確認しています。</p>
+  </div>
+</section>
+
+<!-- 編集ポリシー -->
+<section class="policy-band">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="en">Our Policy</span>
+        <h2>このメディアの約束</h2>
+      </div>
+    </div>
+    <div class="policy-grid">
+      <div class="policy-item">
+        <span class="num">01</span>
+        <h3>取材記事は、人が書く</h3>
+        <p>「取材」バッジの記事は、編集部が現地に足を運び、写真を撮り、話を聞いて書いたものだけ。執筆にAIは使いません。</p>
+      </div>
+      <div class="policy-item">
+        <span class="num">02</span>
+        <h3>速報は、AIが毎日届ける</h3>
+        <p>「AI速報」の記事は、自治体発表・公式リリースなどの一次情報をAIが要約し、公開前に必ず人が確認しています。</p>
+      </div>
+      <div class="policy-item">
+        <span class="num">03</span>
+        <h3>広告は、必ず明示する</h3>
+        <p>広告・アフィリエイトリンクを含む記事には「PR」表記をつけます。報酬の有無で記事の評価は変わりません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ニュースレター -->
+<section class="newsletter">
+  <h2>週末の湘南を、金曜の朝に。</h2>
+  <p>編集部が選ぶ週末情報を、毎週金曜にメールでお届けします（無料）</p>
+  <form onsubmit="return false;">
+    <input type="email" placeholder="メールアドレス">
+    <button type="submit">登録する</button>
+  </form>
+</section>
+
+<!-- フッター -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="f-logo">湘南<em>コンパス</em></p>
+      <p class="f-desc">地元の記者と、休まないAI。湘南で暮らす・遊ぶ・移り住む人のための地域情報メディアです。</p>
+    </div>
+    <div>
+      <h4>Category</h4>
+      <ul>
+        <li><a href="#">グルメ</a></li>
+        <li><a href="#">イベント</a></li>
+        <li><a href="#">海・アウトドア</a></li>
+        <li><a href="#">暮らし・移住</a></li>
+        <li><a href="#">開店・閉店</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Area</h4>
+      <ul>
+        <li><a href="#">鎌倉 / 藤沢・江の島</a></li>
+        <li><a href="#">茅ヶ崎 / 平塚 / 寒川</a></li>
+        <li><a href="#">逗子・葉山 / 大磯・二宮</a></li>
+        <li><a href="#">横須賀・三浦</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>About</h4>
+      <ul>
+        <li><a href="#">このサイトについて</a></li>
+        <li><a href="#">編集ポリシー・AI利用方針</a></li>
+        <li><a href="#">広告掲載について</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">お問い合わせ・情報提供</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copyright">© 2026 SHONAN COMPASS</p>
+</footer>
+
+</body>
+</html>
